@@ -5,7 +5,7 @@
 
 下载约 540 MB，处理后共占约 2.3 GB，放在 .cache/relief，也可以用环境变量 RELIEF_DATA 指定。已经下载好的不会重下。
 """
-import hashlib, json, urllib.request, zipfile
+import hashlib, json, math, urllib.request, zipfile
 
 import cv2, numpy as np
 
@@ -45,6 +45,8 @@ def land_mask() -> np.ndarray:
                 line[:, 0] -= np.concatenate([[0], np.cumsum(np.round(np.diff(line[:, 0]) / 360) * 360)])
                 if abs(line[-1, 0] - line[0, 0]) > 180:
                     line = np.vstack([line, [[line[-1, 0], -90], [line[0, 0], -90]]])
+                # 外圈数到了 180 度以外，里面的洞要挪到同一段来，不然里海会被填成陆地
+                if rings: line[:, 0] += 360 * math.ceil((rings[0][:, 0].min() - line[:, 0].min()) / 360)
                 rings.append(line)
             for turn in (-360, 0, 360):
                 if rings[0][:, 0].min() + turn < 180 and rings[0][:, 0].max() + turn > -180:

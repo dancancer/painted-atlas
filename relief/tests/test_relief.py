@@ -14,8 +14,8 @@ RANGES = {"喜马拉雅": (86.5, 28.2), "阿尔卑斯": (8.2, 46.4), "安第斯"
 
 def times(lon, lat, z):
     """最高的那些山，画面上的高度相当于把真实高度放大了几倍。"""
-    spy, v = {}, View(lon, lat, z, 220, 220, pad=pencil.PAD, reach=pencil.REACH); pencil.paint(v, debug=spy)
-    up, high = spy["p"].rise / v.ss, spy["H"]; metre = 40075016 * math.cos(math.radians(lat)) / (512 * 2 ** z)
+    pencil.SPY = spy = {}; pencil.paint(View(lon, lat, z, 220, 220, pad=pencil.PAD, reach=pencil.REACH)); pencil.SPY = None
+    up, high = spy["rise"], spy["H"]; metre = 40075016 * math.cos(math.radians(lat)) / (512 * 2 ** z)
     tall = up > np.percentile(up, 99.5) * 0.8
     return float(np.median(up[tall] * metre / np.maximum(high[tall], 1)))
 
@@ -48,3 +48,10 @@ def test_every_continent_gets_tiles():
 def test_world_view_is_made_from_level_three(tmp_path):
     full = np.zeros((1024, 1024, 4), np.uint8); full[:] = (10, 120, 200, 255); tiles.save(tmp_path, 3, 2, 5, full); tiles.shrink(tmp_path)
     assert sorted(p.relative_to(tmp_path).as_posix() for p in tmp_path.rglob("*.webp")) == ["0/0/0.webp", "1/0/1.webp", "2/1/2.webp", "3/2/5.webp"]
+
+
+def test_the_caspian_is_water():
+    """里海是欧亚大陆中间的一个洞，海岸线数过 180 度时洞要跟着挪。"""
+    at = lambda lon, lat: int(np.load(D / "land0.npy", mmap_mode="r")[int((90 - lat) * 60), int((lon + 180) * 60)])
+    assert (at(50.5, 41.8), at(51.5, 38.5), at(49.9, 45.5)) == (0, 0, 0)
+    assert (at(49.7, 40.4), at(44.8, 41.7), at(58.4, 38), at(-179.5, 67.5)) == (255, 255, 255, 255)
