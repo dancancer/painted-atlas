@@ -1,5 +1,5 @@
 [project]
-name = "sketch-atlas-relief"
+name = "painted-atlas-relief"
 version = "0.1.0"
 description = "Draws real elevation data as coloured-pencil map tiles"
 requires-python = ">=3.11"

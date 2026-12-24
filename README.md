@@ -1,4 +1,4 @@
-# Sketch Atlas
+# 世界绘卷 Painted Atlas
 
 手绘画风的世界地图底图，配合 MapLibre 使用。目前是彩铅画法，地形由真实高程数据画成，另有中英文城市名和地标小插画。
 
@@ -26,6 +26,6 @@ uv run --project relief python relief/tiles.py pencil tiles/light --top 5
 uv run --project relief pytest relief/tests
 ```
 
-## 数据来源
+## 许可
 
-见 [THIRD_PARTY.md](THIRD_PARTY.md)。
+代码用 [MIT 许可](LICENSE)。数据来源和各自的许可见 [THIRD_PARTY.md](THIRD_PARTY.md)。
