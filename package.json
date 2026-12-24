@@ -1,11 +1,48 @@
 {
   "name": "painted-atlas",
   "version": "0.1.0",
-  "private": true,
+  "description": "A hand-drawn world map for MapLibre, with place names in Chinese and English",
   "license": "MIT",
+  "repository": "github:dancancer/painted-atlas",
+  "keywords": [
+    "maplibre",
+    "map",
+    "basemap",
+    "hand-drawn"
+  ],
   "type": "module",
-  "dependencies": {
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "assets",
+    "README.en.md",
+    "THIRD_PARTY.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "demo": "vite demo -c vite.config.ts",
+    "dist": "tsc -p src",
+    "check": "tsc",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "maplibre-gl": "^5.24.2 || ^6.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/topojson-client": "^3.1.5",
+    "maplibre-gl": "^6.23.1",
     "topojson-client": "^3.1.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
     "world-atlas": "^2.0.2"
   }
 }

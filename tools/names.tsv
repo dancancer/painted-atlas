@@ -1,0 +1,1004 @@
+# GeoNames 里没有中文名或者选不对的，手写在这里：国家代码、GeoNames 的名字（name，字母上的符号可以不写）、中文，用制表符隔开。tools/cities.py 要用。
+# 英文也要改的写在中文后面，用斜线隔开；同一国家有几个同名的，默认是人口最多的那个，要指别的就在名字后面写 @经度,纬度，取整数；中文写 - 的不标，多半是大城市里的一个区。
+# 日本
+JP	Matsusaka	松阪
+JP	Engaru	远轻
+JP	Tsukumiura	津久见/Tsukumi
+JP	Furukawa@137,36	飞驒/Hida
+JP	Hanawa	鹿角/Kazuno
+JP	Minamisanriku	南三陆
+JP	Minakami	水上
+JP	Niitsu-honcho	新津/Niitsu
+JP	Kameda-honcho	龟田/Kameda
+JP	Tochio-honcho	枥尾/Tochio
+JP	Monbetsu-honcho	门别/Monbetsu
+JP	Ono-niimachi	小野新町/Ono
+JP	Kaseda-shirakame	加世田/Kaseda
+JP	Katsuren-haebaru	胜连/Katsuren
+JP	Kanzakimachi-kanzaki	神埼/Kanzaki
+JP	Uekimachi-mono	植木/Ueki
+JP	Zentsujicho	善通寺/Zentsuji
+JP	Kihoku-cho	鬼北/Kihoku
+JP	Ouda-yamaguchi	宇陀/Uda
+JP	Ogori-shimogo	小郡/Ogori
+JP	Shizunai-furukawacho	静内/Shizunai
+JP	Minamishibetsucho	士别/Shibetsu
+JP	Mishohirajo	御庄/Misho
+JP	Muroto-misakicho	室户/Muroto
+JP	Ushibukamachi	牛深/Ushibuka
+JP	Kakunodatemachi	角馆/Kakunodate
+JP	Memuro-minami	芽室/Memuro
+JP	Haibara-akanedai	榛原/Haibara
+JP	Hamanaka-sakuraminami	滨中/Hamanaka
+JP	Ryotsu-minato	两津/Ryotsu
+JP	Kogota-ekimae	小牛田/Kogota
+JP	Naka-niida	中新田/Nakaniida
+JP	Aratoko	荒砥/Arato
+JP	Oyanomachi-noboritate	大矢野/Oyano
+JP	Kannabecho-yahiro	神边/Kannabe
+JP	Imaricho-ko	伊万里/Imari
+JP	Uwa	宇和
+JP	Watari	亘理
+JP	Ichikikushikino	市来串木野
+JP	Hoshakuji	宝积寺
+JP	Wadayama	和田山
+JP	Higashikagawa	东香川
+JP	Ukiha	浮羽
+JP	Yurigaoka	百合丘
+JP	Okawara	大河原
+JP	Ebino	虾野
+JP	Kamigoto	上五岛
+JP	Miharu	三春
+JP	Urakawa	浦河
+JP	Mukawa	鹉川
+JP	Naka-satsunai	中札内
+JP	Kasumi	香住
+JP	Kawatana	川棚
+JP	Setana	濑棚
+JP	Kaminokuni	上之国
+JP	Kurino	栗野
+JP	Kawage	河艺
+JP	Unnan	云南市
+JP	Ota@140,36	-
+JP	Katsushika	-
+JP	Shinagawa	-
+JP	Nakano@140,36	-
+JP	Kita	-
+JP	Minato City	-
+JP	Nanaku	-
+JP	Tatsuno-kita	-
+JP	Kimokawa	-
+JP	Sakai-nakajima	-
+JP	Mukai-awagasaki	-
+JP	Hakuromachi	-
+JP	Honcho@141,42	七饭/Nanae
+JP	Honcho@144,43	浦幌/Urahoro
+# 朝鲜半岛
+KR	Waegwan	倭馆
+KR	Beolgyo	筏桥
+KR	Jangseong	长城
+KR	Baengnyeongdo	白翎岛
+KR	Changsu	长水
+KR	Heunghae	兴海
+KR	Hayang	河阳
+KR	Seonghwan	成欢
+KR	Yonmu	炼武
+KR	Dodong-ri	郁陵/Ulleung
+KR	Taesal-li	-
+KP	Ongjin	瓮津
+KP	Puryong-up	富宁
+KP	Kusong-si	龟城
+KP	Hoeryong	会宁
+KP	Musan-up	茂山
+KP	Anju	安州
+KP	Hongwon	洪原
+KR	Kosong	高城
+KP	Kosan	高山
+KP	Iwon-up	利原
+KP	T'ongch'on-up	通川
+KP	Kapsan-up	甲山
+KP	Kowon-up	高原
+KP	Sakchu-up	朔州
+KP	Koksan-up	谷山
+KP	Orang	渔郎
+KP	Samjiyon-up	三池渊
+KP	Undok	恩德
+KP	Yonsa-up	延社
+KP	Hwadae	花台
+KP	Chasong	慈城
+KP	Sinwon-up	新院
+KP	Unch'on-up	银泉
+KP	Songwon	松原
+KP	Sungho 1-tong	胜湖/Sungho
+KP	Chaeryong-ni	-
+KP	Paek'ak	-
+KP	Yoch'im-dong	-
+KP	Sungjibaegam	-
+# 越南
+VN	Thuan An	顺安
+VN	Di An	以安
+VN	Ben Cat	滨吉
+VN	An Nhon	安仁
+VN	Phu My	富美
+VN	Xuan Loc	春禄
+VN	Thi Tran Dong Trieu	东潮
+VN	Thanh Pho Ba Ria	巴地
+VN	Pho Yen	普安
+VN	Ninh Hoa	宁和
+VN	Dien Ban	奠盘
+VN	Chi Linh	至灵
+VN	Sa Dec	沙沥
+VN	Viet Yen	越安
+VN	Thuan Thanh	顺城
+VN	Vinh Chau	永州
+VN	Phuc Yen	福安
+VN	Tan Chau	新洲
+VN	Bao Loc	保禄
+VN	Dong Xoai	同帅
+VN	Tam Ky	三岐
+VN	Dong Ha	东河
+VN	Trang Bang	展鹏
+VN	Tuy Hoa	绥和
+VN	Phu Ly	府里
+VN	Lao Cai	老街
+VN	Sam Son	岑山
+VN	Ben Tre	槟椥
+VN	Vinh Yen	永安
+VN	Hung Yen	兴安
+VN	Ha Tien	河仙
+VN	Go Cong	鹅贡
+VN	Phu Tho	富寿
+VN	Gia Nghia	嘉义
+VN	An Khe	安溪
+VN	Cu Chi	古芝
+VN	Chau Doc	朱笃
+VN	Nghia Lo	义路
+VN	Lai Chau	莱州
+VN	Thanh Pho Uong Bi	汪秘
+VN	Bac Kan	北件
+VN	Cat Ba	吉婆
+VN	Khe Sanh	溪山
+VN	Con Dao	昆岛
+VN	Ly Son	理山
+VN	Quan Muoi	-
+VN	Dong Da	-
+VN	Long Bien	-
+VN	Bac Tu Liem	-
+VN	Gia Lam	-
+VN	Thanh Khe	-
+VN	Hai Chau	-
+VN	Khanh Vinh Yen	-
+# 东南亚
+TH	Pattaya	芭提雅
+TH	Rayong	罗勇
+TH	Songkhla	宋卡
+TH	Chumphon	春蓬
+TH	Sakon Nakhon	色军
+TH	Mukdahan	穆达汉
+TH	Suphan Buri	素攀武里
+TH	Cha-am	七岩
+TH	Pak Chong	北冲
+TH	Pran Buri	攀武里
+TH	Tak	达府
+TH	Prachuap Khiri Khan	巴蜀
+TH	Pak Kret	-
+TH	Bang Khae	-
+TH	Sai Mai	-
+TH	Watthana	-
+TH	Khlong Sam Wa	-
+TH	Lat Krabang	-
+TH	Chatuchak	-
+TH	Ban Khlong Prawet	-
+TH	Nong Chok	-
+TH	Bueng Kum	-
+KH	Paoy Paet	波贝/Poipet
+KH	Kampong Chhnang	磅清扬
+KH	Kampong Speu	磅士卑
+KH	Koh Kong	戈公
+KH	Kep	白马
+KH	Bavet	巴域
+KH	Anlong Veaeng	安隆汶
+LA	Muang Phonsavan	丰沙湾/Phonsavan
+LA	Savannakhet	沙湾拿吉
+MM	Pyin Oo Lwin	彬乌伦
+MM	Keng Tung	景栋
+MM	Tachilek	大其力
+MM	Myawaddy	妙瓦底
+MM	Hpa-An	帕安
+MM	Kyaikto	斋托
+MM	Thaton	直通
+MM	Meiktila	密铁拉
+MM	Kalemyo	吉灵庙
+MM	Kawthoung	高当
+MM	Mogok	抹谷
+MM	Heho	黑河/Heho
+MM	Hlaingthaya	-
+MM	Insein	-
+MM	Dawbon	-
+MM	San Chaung	-
+MY	Port Dickson	波德申
+MY	Sitiawan	实兆远
+MY	Segamat	昔加末
+MY	Kulai	古来
+MY	Kota Tinggi	哥打丁宜
+MY	Temerluh	淡马鲁
+MY	Bentong Town	文冬/Bentong
+MY	Kulim	居林
+MY	Tanjong Malim	丹绒马林
+MY	Sarikei	泗里街
+MY	Sri Aman	斯里阿曼
+MY	Marudi	马鲁帝
+MY	Pasir Mas	巴西马
+MY	Banting	万津
+MY	Cukai	朱盖
+MY	Kapar	加埔
+MY	Kampung Baru Subang	-
+MY	Bukit Rahman Putra	-
+MY	Pelentong	-
+MY	Selayang Baru Utara	-
+MY	Kota Damansara	-
+MY	Taman Petaling	-
+MY	Kampung Kangkar Teberau	-
+MY	Setapak	-
+MY	Bandar Seri Alam	-
+MY	Bukit Jalil	-
+SG	Ulu Bedok	-
+SG	Sengkang New Town	-
+SG	Jurong Town	-
+SG	Woodlands	-
+SG	Choa Chu Kang New Town	-
+ID	South Tangerang	南坦格朗
+ID	Batu	巴图
+ID	Cimahi	芝马墟
+ID	Cilegon	芝勒贡
+ID	Purwokerto	普禾加多
+ID	Karawang	加拉横
+ID	Jepara	哲帕拉
+ID	Klungkung	克隆孔
+ID	Tual	图阿尔
+PH	Lipa City	利帕
+PH	Ormoc	奥尔莫克
+PH	Dumaguete	杜马格特
+PH	San Jose del Monte	圣何塞德尔蒙特
+PH	Paranaque City	-
+PH	Las Pinas	-
+PH	Muntinlupa	-
+PH	Malabon	-
+PH	Valenzuela	-
+PH	Commonwealth	-
+TL	Lospalos	洛斯帕洛斯
+# 南亚
+NP	Butwal	布德沃尔
+NP	Dharan	达兰
+NP	Nepalgunj	尼泊尔根杰
+NP	Dhangadhi	坦加希
+NP	Siddharthanagar	悉达多那加
+NP	Lahan	拉汉
+LK	Kurunegala	库鲁内格勒
+LK	Vavuniya	瓦武尼亚
+LK	Pottuvil	波图维勒
+LK	Ampara	安帕赖
+LK	Mannar	马纳尔
+IN	Gorakhpur	戈勒克布尔
+IN	Junagadh	朱纳格特
+IN	Kadapa	卡达帕
+IN	Bhayandar	-
+IN	Narela	-
+IN	Haldwani	哈尔德瓦尼
+IN	Cherrapunjee	乞拉朋齐
+IN	Ellora	埃洛拉
+IN	Aurangabad@84,25	奥兰加巴德
+IN	Najafgarh	纳杰夫格尔
+PK	Hala	哈拉
+BD	Bhola	波拉
+BD	Bagerhat	巴凯尔哈特
+BD	Bandarban	班多尔班
+BD	Kafrul	-
+BD	Mohammadpur	-
+BD	Bhatara	-
+# 蒙古
+MN	Baruun-Urt	西乌尔特
+MN	Uliastay	乌里雅苏台
+MN	Khovd	科布多
+MN	Olgii	乌列盖
+MN	Arvayheer	阿尔拜赫雷
+MN	Bayanhongor	巴彦洪戈尔
+MN	Suhbaatar	苏赫巴托尔
+MN	Undurkhaan	温都尔汗
+MN	Saynshand	赛音山达
+MN	Nalayh	纳来哈
+MN	Kharkhorin	哈拉和林
+MN	Choyr	乔伊尔
+# 俄罗斯和中亚
+RU	Krasnoarmeysk@38,56	克拉斯诺阿尔梅斯克
+RU	Belomorsk	别洛莫尔斯克
+RU	Arsen'yev	阿尔谢尼耶夫
+RU	Nerchinsk	涅尔琴斯克
+RU	Partizansk	帕尔季赞斯克
+RU	Khasavyurt	哈萨维尤尔特
+RU	Novyy Urengoy	新乌连戈伊
+RU	Zhukovsky	茹科夫斯基
+RU	Pushkin	普希金
+RU	Zheleznogorsk-Ilimskiy	热列兹诺戈尔斯克
+RU	Yelabuga	叶拉布加
+RU	Yessentuki	叶先图基
+RU	Artem	阿尔乔姆
+RU	Elektrostal'	埃列克特罗斯塔利
+RU	Gus'-Khrustal'nyy	古西赫鲁斯塔利内
+RU	Cheremushki	-
+KZ	Shu	楚城
+KZ	Zhanaozen	扎瑙津
+KZ	Shchuchinsk	休钦斯克
+KZ	Satpayev	萨特帕耶夫
+KZ	Fort-Shevchenko	舍甫琴科堡
+UZ	Marg`ilon	马尔吉兰
+UZ	Asaka	阿萨卡
+# 西亚
+SY	Tadmur	巴尔米拉/Palmyra
+SY	Al Bab	巴卜
+SA	Khobar	胡拜尔
+SA	Unaizah	欧奈宰
+SA	Ad Dir`iyah	德拉伊耶
+AE	Musaffah	-
+AE	Khalifah A City	-
+AE	Bani Yas City	-
+AE	Warisan	-
+AE	Umm Al Quwain City	乌姆盖万/Umm Al Quwain
+QA	Ar Rayyan	赖扬
+LB	Byblos	比布鲁斯
+LB	Jounieh	朱尼耶
+LB	Aley	阿莱
+JO	Madaba	马代巴
+JO	`Ajlun	阿杰隆
+JO	Russeifa	鲁赛法
+IL	Ashkelon	阿什凯隆
+IL	Hadera	哈代拉
+IL	Rishon LeTsiyyon	里雄莱锡安
+AF	Bamyan	巴米扬
+AF	Khost	霍斯特
+AF	Shibirghan	希比尔甘
+IR	Maragheh	马拉盖
+IR	Rafsanjan	拉夫桑詹
+IR	Babol	巴博勒
+IR	Khomeyni Shahr	霍梅尼沙赫尔
+AZ	Naxcivan	纳希切万/Nakhchivan
+AZ	Sheki	舍基
+AZ	Yevlakh	叶夫拉赫
+GE	Shaumiani	绍米亚尼
+TR	Bandirma	班德尔马
+TR	Duzce	迪兹杰
+TR	Inegol	伊内格尔
+TR	Manavgat	马纳夫加特
+TR	Kucukcekmece	-
+TR	Bagcilar	-
+TR	Bahcelievler	-
+TR	Umraniye	-
+TR	Nilufer	-
+TR	Karabaglar	-
+TR	Muratpasa	-
+TR	Sultangazi	-
+TR	Maltepe	-
+TR	Atasehir	-
+TR	Sisli	-
+TR	Sultanbeyli	-
+TR	Merkezefendi	-
+TR	Sancaktepe	-
+TR	Esenyurt	-
+TR	Basaksehir	-
+# 意大利
+IT	Bolzano	博尔扎诺
+IT	Bolsena	博尔塞纳
+IT	Pula	普拉
+IT	Andria	安德里亚
+IT	Latina	拉蒂纳
+IT	Pozzuoli	波佐利
+IT	Torre del Greco	托雷德尔格雷科
+IT	Guidonia Montecelio	圭多尼亚
+IT	Altamura	阿尔塔穆拉
+IT	Lamezia Terme	拉默齐亚泰尔梅
+IT	Quartu Sant'Elena	夸尔图圣埃莱娜
+IT	Castellammare di Stabia	斯塔比亚海堡
+IT	Caltanissetta	卡尔塔尼塞塔
+IT	Molfetta	莫尔费塔
+IT	Manfredonia	曼弗雷多尼亚
+IT	Foligno	福利尼奥
+IT	Bisceglie	比谢列
+IT	Cerignola	切里尼奥拉
+IT	Bagheria	巴盖里亚
+IT	Velletri	韦莱特里
+IT	San Severo	圣塞韦罗
+IT	Mazara del Vallo	马扎拉德尔瓦洛
+IT	Acireale	阿奇雷亚莱
+IT	San Benedetto del Tronto	圣贝内代托德尔特龙托
+IT	Nocera Inferiore	下诺切拉
+IT	Frosinone	弗罗西诺内
+IT	Alcamo	阿尔卡莫
+IT	Civitanova Marche	奇维塔诺瓦马尔凯
+IT	Gravina in Puglia	普利亚格拉维纳
+IT	San Dona di Piave	皮亚韦河畔圣多纳
+IT	Ascoli Piceno	阿斯科利皮切诺
+IT	Vasto	瓦斯托
+IT	Sciacca	夏卡
+IT	Fondi	丰迪
+IT	Caltagirone	卡尔塔吉罗内
+IT	Avezzano	阿韦扎诺
+IT	Martina Franca	马丁纳弗兰卡
+IT	Jesi	耶西
+IT	Licata	利卡塔
+IT	Nuoro	努奥罗
+IT	Lanciano	兰恰诺
+IT	Fiumicino	菲乌米奇诺
+IT	Piombino	皮翁比诺
+IT	Milazzo	米拉佐
+IT	Oristano	奥里斯塔诺
+IT	Termoli	泰尔莫利
+IT	Terracina	泰拉奇纳
+IT	Macerata	马切拉塔
+IT	Augusta	奥古斯塔
+IT	Pallanza-Intra-Suna	韦尔巴尼亚/Verbania
+IT	Avola	阿沃拉
+IT	Formia	福尔米亚
+IT	San Giovanni Rotondo	圣乔瓦尼罗通多
+IT	San Miniato Basso	圣米尼亚托/San Miniato
+IT	Marina di Carrara	马里纳迪卡拉拉
+IT	Treviglio	特雷维廖
+IT	Nola	诺拉
+IT	Sora	索拉
+IT	Fabriano	法布里亚诺
+IT	Termini Imerese	泰尔米尼伊梅雷塞
+IT	Iglesias	伊格莱西亚斯
+IT	Fasano	法萨诺
+IT	Citta di Castello	卡斯泰洛城
+IT	Cecina	切奇纳
+IT	Monreale	蒙雷阿莱
+IT	Poggibonsi	波吉邦西
+IT	Porto Torres	托雷斯港
+IT	Follonica	福洛尼卡
+IT	Sulmona	苏尔莫纳
+IT	Cassino	卡西诺
+IT	Giulianova	朱利亚诺瓦
+IT	Castrovillari	卡斯特罗维拉里
+IT	Sabaudia	萨包迪亚
+IT	Gallipoli	加利波利
+IT	Fossano	福萨诺
+IT	Gioia Tauro	焦亚陶罗
+IT	Montevarchi	蒙泰瓦尔基
+IT	Monselice	蒙塞利切
+IT	Abano Terme	阿巴诺泰尔梅
+IT	Pozzallo	波扎洛
+IT	Fermo	费尔莫
+IT	Piazza Armerina	皮亚扎阿尔梅里纳
+IT	Bellaria-Igea Marina	贝拉里亚-伊杰亚马里纳
+IT	Portogruaro	波托格鲁阿罗
+IT	Isernia	伊塞尔尼亚
+IT	Scicli	希克利
+IT	Todi	托迪
+IT	Omegna	奥梅尼亚
+IT	Cittadella	奇塔代拉
+IT	Recanati	雷卡纳蒂
+IT	Ortona	奥尔托纳
+IT	Melfi	梅尔菲
+IT	Tempio Pausania	滕皮奥保萨尼亚
+IT	Sansepolcro	圣塞波尔克罗
+IT	Luino	卢伊诺
+IT	Tarquinia	塔尔奎尼亚
+IT	Vieste	维耶斯泰
+IT	Nervi	内尔维
+IT	La Maddalena	拉马达莱纳
+IT	Corleone	科莱奥内
+IT	Randazzo	兰达佐
+IT	Portoferraio	费拉约港
+IT	Bosa	博萨
+IT	Tropea	特罗佩亚
+IT	Pantelleria	潘泰莱里亚
+IT	Lignano Sabbiadoro	利尼亚诺萨比亚多罗
+IT	Lipari	利帕里
+IT	Predazzo	普雷达佐
+IT	Lampedusa	兰佩杜萨
+IT	Scilla	希拉
+IT	Norcia	诺尔恰
+IT	Fiuggi	菲乌吉
+IT	Marsala	马尔萨拉
+IT	Lido di Ostia	奥斯蒂亚/Ostia
+IT	Comacchio	科马基奥
+IT	Acilia-Castel Fusano-Ostia Antica	-
+IT	Fuorigrotta	-
+IT	Pianura	-
+IT	Cinisello Balsamo	奇尼塞洛巴尔萨莫
+# 西班牙和葡萄牙
+ES	La Laguna	拉拉古纳
+ES	Lleida	莱里达
+ES	Dos Hermanas	多斯埃尔马纳斯
+ES	Reus	雷乌斯
+ES	Barakaldo	巴拉卡尔多
+ES	Chiclana de la Frontera	奇克拉纳
+ES	Getxo	赫乔
+ES	Sant Cugat del Valles	圣库加特
+ES	Gandia	甘迪亚
+ES	Ferrol	费罗尔
+ES	Castelldefels	卡斯特尔德费尔斯
+ES	Sagunto	萨贡托
+ES	Vilanova i la Geltru	比拉诺瓦-赫尔特鲁
+ES	Granollers	格拉诺列尔斯
+ES	Utrera	乌特雷拉
+ES	Vila-real	比利亚雷亚尔
+ES	Mieres	米耶雷斯
+ES	Manacor	马纳科尔
+ES	Lucena	卢塞纳
+ES	Denia	德尼亚
+ES	Blanes	布拉内斯
+ES	Igualada	伊瓜拉达
+ES	Vilafranca del Penedes	佩内德斯自由镇
+ES	Ontinyent	翁蒂年特
+ES	Vilagarcia de Arousa	比利亚加西亚-德阿罗萨
+ES	Lloret de Mar	略雷特-德马尔
+ES	Arucas	阿鲁卡斯
+ES	Llucmajor	柳克马约尔
+ES	Puerto del Rosario	罗萨里奥港
+ES	Villena	比列纳
+ES	Tudela	图德拉
+ES	Villajoyosa	比利亚霍约萨
+ES	Castro-Urdiales	卡斯特罗乌迪亚莱斯
+ES	Valdepenas	巴尔德佩尼亚斯
+ES	Puerto del Carmen	卡门港
+ES	Xativa	哈蒂瓦
+ES	Inca	因卡
+ES	Ciutadella	休达德利亚
+ES	Rota	罗塔
+ES	Carmona	卡尔莫纳
+ES	Vinaros	比纳罗斯
+ES	Durango	杜兰戈
+ES	Javea	哈韦亚
+ES	Eibar	埃瓦尔
+ES	Benicarlo	贝尼卡洛
+ES	Altea	阿尔特亚
+ES	Zarautz	萨劳斯
+ES	Conil de la Frontera	科尼尔
+ES	Palafrugell	帕拉弗鲁赫尔
+ES	Amposta	安波斯塔
+ES	Alcudia	阿尔库迪亚
+ES	Banyoles	巴尼奥莱斯
+ES	Teguise	特吉塞
+ES	Roses	罗塞斯
+ES	Benicassim	贝尼卡西姆
+ES	Tolosa	托洛萨
+ES	Palamos	帕拉莫斯
+ES	Tui	图伊
+ES	Pollenca	波连萨
+ES	Sanxenxo	桑亨霍
+ES	Berga	贝尔加
+ES	Yaiza	亚伊萨
+ES	Gernika-Lumo	格尔尼卡/Gernika
+ES	Santa Cruz de la Palma	圣克鲁斯-德拉帕尔马
+ES	Haro	阿罗
+ES	Astorga	阿斯托加
+ES	La Seu d'Urgell	拉塞乌-杜尔赫利
+ES	Medina Sidonia	梅迪纳西多尼亚
+ES	Ripoll	里波利
+ES	Ribadeo	里瓦德奥
+ES	Puigcerda	普奇塞尔达
+ES	Morella	莫雷利亚
+ES	Vielha	维耶拉
+ES	Penafiel	佩尼亚费尔
+ES	Aguilar de Campoo	阿吉拉尔-德坎波
+ES	Almazan	阿尔马桑
+ES	Santiago de Compostela	圣地亚哥-德孔波斯特拉
+ES	Ciudad Lineal	-
+PT	Amadora	阿马多拉
+PT	Chaves	沙维什
+PT	Espinho	埃斯皮纽
+PT	Sesimbra	塞辛布拉
+PT	Ponte de Lima	蓬蒂-迪利马
+PT	Monsanto	蒙桑图
+PT	Arouca	阿罗卡
+# 法国和瑞士
+FR	Avignon	阿维尼翁
+FR	La Rochelle	拉罗谢尔
+FR	Pau	波城
+FR	Valence	瓦朗斯
+FR	Montreuil	蒙特勒伊
+FR	Argenteuil	阿让特伊
+FR	Merignac	梅里尼亚克
+FR	Antony	安东尼
+FR	Saint-Quentin	圣康坦
+FR	Saint-Quentin-en-Yvelines	伊夫林地区圣康坦
+FR	Evry	埃夫里
+FR	Laval	拉瓦勒
+FR	Chelles	谢勒
+FR	Mantes-la-Jolie	芒特拉若利
+FR	Lens	朗斯
+FR	Vienne	维埃纳
+FR	Thonon-les-Bains	托农莱班
+FR	Saintes	桑特
+FR	Chaumont	肖蒙
+FR	Bergerac	贝尔热拉克
+FR	Aix-les-Bains	艾克斯莱班
+FR	Lunel	吕内勒
+FR	Dole	多勒
+FR	Moulins	穆兰
+FR	Maisons-Laffitte	迈松拉菲特
+FR	Dax	达克斯
+FR	Cognac	干邑
+FR	Sedan	色当
+FR	Cluses	克吕斯
+FR	Senlis	桑利斯
+FR	Saint-Omer	圣奥梅尔
+FR	Sallanches	萨朗什
+FR	Mende	芒德
+FR	Thiers	蒂耶尔
+FR	Auray	欧赖
+FR	Bonneville	博纳维尔
+FR	Paray-le-Monial	帕赖勒莫尼亚勒
+FR	Falaise	法莱斯
+FR	Bourg-Saint-Maurice	圣莫里斯堡
+FR	Saint-Flour	圣弗卢尔
+FR	Corte	科尔特
+FR	Embrun	昂布兰
+FR	Tournus	图尔尼
+FR	Turckheim	蒂尔凯姆
+FR	Barbizon	巴比松
+FR	Saint-Paul-de-Vence	圣保罗-德旺斯
+FR	Chevreuse	谢夫勒斯
+FR	Modane	莫达讷
+FR	Cherbourg	瑟堡
+FR	Dunkirk	敦刻尔克
+FR	Givors	日沃尔
+FR	Paris 18 Buttes-Montmartre	蒙马特/Montmartre
+FR	Paris 13 Gobelins	-
+FR	Paris 20 Menilmontant	-
+FR	Bren	-
+CH	Sitten	锡永/Sion
+CH	Dietikon	迪蒂孔
+CH	Wohlen	沃伦
+CH	Langnau	朗瑙
+# 德国、奥地利和低地国家
+DE	Neustadt an der Weinstrasse	诺伊施塔特
+DE	Mulheim	米尔海姆
+DE	Siegen	锡根
+DE	Bergisch Gladbach	贝尔吉施格拉德巴赫
+DE	Hanau am Main	哈瑙/Hanau
+DE	Marburg an der Lahn	马尔堡/Marburg
+DE	Kempten (Allgau)	肯普滕
+DE	Frankfurt (Oder)	奥得河畔法兰克福/Frankfurt an der Oder
+DE	Kleve	克莱沃
+DE	Weiden	魏登
+DE	Schwabisch Hall	施韦比施哈尔
+DE	Leer	莱尔
+DE	Wittenberg	维滕贝格
+DE	Schleswig	石勒苏益格
+DE	Flossenburg	弗洛森比格
+AT	Feldkirch	费尔德基希
+AT	Wels	韦尔斯
+AT	Wolfsberg	沃尔夫斯贝格
+AT	Landeck	兰德克
+AT	Bad Gastein	巴特加施泰因
+AT	Tulln	图尔恩
+AT	Saalfelden am Steinernen Meer	萨尔费尔登/Saalfelden
+AT	Oberwart	上瓦尔特
+NL	Almere Stad	阿尔梅勒/Almere
+NL	Amersfoort	阿默斯福特
+NL	Dordrecht	多德雷赫特
+NL	Zoetermeer	祖特梅尔
+NL	Hoofddorp	霍夫多普
+NL	Heerlen	海尔伦
+NL	Almelo	阿尔默洛
+NL	Ede	埃德
+NL	Heerenveen	海伦芬
+NL	Harderwijk	哈尔德韦克
+BE	Aalst	阿尔斯特
+BE	Sint-Niklaas	圣尼克拉斯
+BE	Mouscron	穆斯克龙
+BE	Binche	班什
+BE	Ath	阿特
+# 英国和爱尔兰
+GB	Durham	达勒姆
+GB	Doncaster	唐卡斯特
+GB	Barnsley	巴恩斯利
+GB	Stevenage	斯蒂夫尼奇
+GB	Dorchester	多切斯特
+GB	Ripon	里彭
+GB	Hertford	赫特福德
+GB	Perth	珀斯
+GB	Bovington Camp	-
+GB	Islington	-
+GB	Croydon	-
+GB	Harrow	-
+GB	Ilford	-
+GB	Dagenham	-
+GB	Wembley	-
+GB	Barnet	-
+GB	Ealing	-
+GB	Woolwich	-
+GB	Bromley	-
+GB	Stratford	-
+GB	Chesterfield	切斯特菲尔德
+GB	Barking	-
+GB	Sutton	-
+GB	Fulham	-
+GB	Stepney	-
+GB	Tottenham	-
+GB	Feltham	-
+GB	Kew	-
+GB	Enfield Town	-
+GB	Twickenham	-
+GB	Edgware	-
+GB	St Helens	圣海伦斯
+GB	Worthing	沃辛
+GB	Bedford	贝德福德
+GB	Gillingham	吉灵厄姆
+GB	Weston-super-Mare	滨海韦斯顿
+GB	Shrewsbury	什鲁斯伯里
+GB	Great Yarmouth	大雅茅斯
+GB	Barrow in Furness	巴罗因弗内斯
+GB	Macclesfield	麦克尔斯菲尔德
+GB	King's Lynn	金斯林
+GB	Banbury	班伯里
+GB	Boston	波士顿
+GB	Bury St Edmunds	贝里圣埃德蒙兹
+GB	Ramsgate	拉姆斯盖特
+GB	Cirencester	赛伦塞斯特
+GB	Tavistock	塔维斯托克
+GB	Dartmouth	达特茅斯
+GB	Cheddar	切达
+GB	Llangollen	兰戈伦
+GB	Llanfairpwllgwyngyll	兰韦尔普尔
+IE	Westport	韦斯特波特
+IE	Ballinasloe	巴利纳斯洛
+JE	Saint Helier	圣赫利尔
+# 北欧、东欧和巴尔干
+HU	Gyöngyös	真哲什
+PL	Stargard	斯塔加德
+PL	Starogard Gdański	斯塔罗加德
+NO	Fredrikstad	弗雷德里克斯塔
+DK	Viborg	维堡
+SE	Sollentuna	索伦蒂纳
+SE	Huddinge	胡丁厄
+FO	Sorvagur	瑟沃格
+BG	Veliko Turnovo	大特尔诺沃
+BG	Yambol	扬博尔
+CZ	Mlada Boleslav	姆拉达博莱斯拉夫
+CZ	Trebic	特热比奇
+CZ	Most	莫斯特
+SK	Trencin	特伦钦
+SI	Velenje	韦莱涅
+RO	Bistrita	比斯特里察
+RO	Hunedoara	胡内多阿拉
+UA	Mukachevo	穆卡切沃
+UA	Kolomyia	科洛梅亚
+UA	Zhovkva	若夫克瓦
+UA	Horishni Plavni	霍里什尼普拉夫尼
+UA	Kamyanske	卡缅斯凯
+UA	Bilhorod-Dnistrovskyi	别尔哥罗德
+UA	Burshtyn	布尔什滕
+MK	Prilep	普里莱普
+HU	Baja	包姚
+SM	Faetano	法埃塔诺
+GR	Corfu	科孚
+GR	Trikala	特里卡拉
+GR	Katerini	卡泰里尼
+GR	Drama	德拉马
+GR	Veroia	韦里亚
+GR	Kozani	科扎尼
+GR	Thivai	底比斯/Thebes
+GR	Chios	希俄斯
+GR	Pyrgos	皮尔戈斯
+GR	Arta	阿尔塔
+GR	Aigio	埃吉奥
+GR	Edessa	埃泽萨
+GR	Ierapetra	耶拉派特拉
+GR	Parga	帕尔加
+GR	Karpathos	卡尔帕索斯
+GR	Lindos	林多斯
+GR	Mystras	米斯特拉斯
+GR	Milos	米洛斯
+GR	Argostolion	阿尔戈斯托利/Argostoli
+GR	Kalymnos	卡利姆诺斯
+GR	Megara	迈加拉
+GR	Vergina	韦尔吉纳
+GR	Myrina	米里纳
+# 非洲
+ZA	Grahamstown	格雷厄姆斯敦
+ZM	Kafue	卡富埃
+ZM	Zambezi	赞比西
+EG	Al Mahallah al Kubra	大迈哈莱
+EG	Shubra al Khaymah	-
+EG	Halwan	赫勒万/Helwan
+MA	Sale	塞拉
+MA	Al Hoceima	胡塞马
+MA	Khouribga	胡里卜盖
+MA	Sefrou	塞夫鲁
+MA	Berrechid	贝尔雷希德
+MA	Taourirt	陶里尔特
+MA	Sale Al Jadida	-
+MA	Temara	泰马拉
+TN	La Goulette	拉古莱特
+TN	Kelibia	凯利比亚
+ET	Nek'emte	内克姆特
+ET	Bishoftu	比绍夫图
+ET	Debre Birhan	德卜勒伯尔汉
+ET	Debre Mark'os	德卜勒马科斯
+SL	Koidu	科伊杜
+SZ	Mbabane	姆巴巴内
+GM	Banjul	班珠尔
+GM	Serekunda	塞雷昆达
+GN	Kissidougou	基西杜古
+GN	Macenta	马森塔
+GN	Pita	皮塔
+GH	Ashaiman	阿沙伊曼
+CI	Abobo	-
+CI	Koumassi	-
+AO	Nova Vida	-
+AO	Samba	-
+AO	Golfe	-
+AO	Mulenvos	-
+AO	Kikolo	-
+AO	Camama	-
+AO	Hoji ya Henda	-
+AO	Talatona	-
+AO	Viana	维亚纳
+AO	Chitato	希塔托
+NG	Yenagoa	耶纳戈阿
+NG	Ikeja	-
+NG	Lekki	-
+NG	Alimosho	-
+NG	Ajegunle	-
+CD	Masina	-
+CF	Bimbo	宾博
+CF	Carnot	卡诺特
+SN	Mbour	姆布尔
+RW	Musanze	穆桑泽
+TZ	Bariadi	巴里亚迪
+ZM	Chiengi	奇恩吉
+MZ	Quissico	基西科
+MZ	Mozambique	莫桑比克岛/Ilha de Moçambique
+MG	Hell-Ville	诺西贝/Nosy Be
+ZA	Centurion	森图里恩
+ZA	Newcastle	纽卡斯尔
+ZA	Richards Bay	理查兹贝
+ZA	Soshanguve	-
+ZA	Thembisa	-
+ZA	Virginia	弗吉尼亚
+SO	Bandarbeyla	班达尔贝拉
+RE	Saint-Pierre	圣皮埃尔
+RE	Saint-Paul	圣保尔
+# 美洲
+GT	Jalapa	哈拉帕
+GT	Antigua Guatemala	安提瓜
+GT	Chichicastenango	奇奇卡斯特南戈
+DO	Punta Cana	蓬塔卡纳
+DO	Samana	萨马纳
+DO	Santo Domingo Oeste	-
+DO	Santo Domingo Este	-
+HT	Carrefour	-
+HT	Delmas	-
+VC	Kingstown	金斯敦
+PM	Saint-Pierre	圣皮埃尔
+CU	Arroyo Naranjo	-
+MX	San Jose del Cabo	圣何塞德尔卡沃
+MX	Comitan	科米坦
+MX	Ecatepec de Morelos	埃卡特佩克
+MX	Rosarito	罗萨里托
+MX	Tuxtepec	图斯特佩克
+MX	Texcoco de Mora	特斯科科
+MX	Gustavo Adolfo Madero	-
+MX	Coyoacan	科约阿坎
+MX	Tlalpan	-
+MX	Xochimilco	霍奇米尔科
+MX	Azcapotzalco	-
+MX	Iztacalco	-
+MX	Miguel Hidalgo	-
+MX	Benito Juarez	-
+MX	Tlahuac	-
+MX	Magdalena Contreras	-
+MX	Delegacion Cuajimalpa de Morelos	-
+PE	Santa Anita - Los Ficus	-
+CO	Soacha	索阿查
+CO	Palmira	帕尔米拉
+CL	Maipu	-
+BR	Colombo	科隆博
+UY	Colonia del Sacramento	科洛尼亚
+BR	Sao Bernardo do Campo	圣贝尔纳多-杜坎普
+BR	Mogi das Cruzes	莫日-达斯克鲁济斯
+BR	Ceilandia	-
+BR	Samambaia	-
+BR	Gama	-
+BR	Aguas Claras	-
+VE	Baruta	-
+PA	San Miguelito	-
+# 美国和加拿大
+US	West Covina	西科维纳
+US	Newport News	纽波特纽斯
+US	Auburn@-85,33	奥本
+US	Skagway	斯卡圭
+US	Hebron	希伯伦
+US	Port Saint Lucie	圣卢西港
+US	Frisco	弗里斯科
+US	Kenosha	基诺沙
+US	Cedar Park	雪松公园
+US	Charlottesville	夏洛茨维尔
+US	Germantown	杰曼敦
+US	Shoreline	肖尔莱恩
+US	White Plains	怀特普莱恩斯
+US	Port Charlotte	夏洛特港
+US	North Little Rock	北小石城
+US	Fort Smith	史密斯堡
+US	Quincy	昆西
+US	Burlington	伯灵顿
+US	Holland	霍兰
+US	Rye	拉伊
+US	Lima	利马
+US	Yorktown Heights	约克敦高地
+US	Winsted	温斯特德
+US	Celebration	塞拉布雷申
+US	Payson	佩森
+US	Jasper	贾斯珀
+US	Huron	休伦
+US	Iron Mountain	艾恩芒廷
+US	Orange	奥兰治
+US	Paradise	帕拉代斯
+US	Hopkinsville	霍普金斯维尔
+US	Elizabethtown	伊丽莎白敦
+US	Dania Beach	达尼亚滩
+US	West Bountiful	西邦蒂富尔
+US	State College	斯泰特科利奇
+US	Longview	朗维尤
+US	Pittsburg	匹兹堡
+US	Brunswick	不伦瑞克
+US	Milwaukie	密尔沃基
+US	Utqiagvik	乌特恰维克
+US	Salina	萨莱纳
+US	Saint George	圣乔治
+US	Makakilo / Kapolei / Honokai Hale	卡波雷/Kapolei
+US	Belle Glade	贝尔格雷德
+US	Roswell	罗斯威尔
+US	Edwards Air Force Base	-
+US	Town 'n' Country	-
+US	Enchanted Hills	-
+US	North Stamford	-
+CA	Hay River	海里弗
+CA	Alliston	阿利斯顿
+CA	Peterborough	彼得伯勒
+CA	Delta	三角洲
+CA	Medicine Hat	梅迪辛哈特
+CA	Markham	万锦
+CA	Nepean	-
+CA	Mercier-Hochelaga-Maisonneuve	-
+CA	Pierrefonds-Roxboro	-
+CA	Caledon	卡利登
+GF	Cayenne	卡宴
+# 大洋洲
+AU	Rockhampton	罗克汉普顿
+AU	Port Macquarie	麦夸里港
+AU	Albany	奥尔巴尼
+AU	Griffith	格里菲斯
+AU	Cloncurry	克朗克里
+AU	Caulfield	-
+AU	Richmond	-
+AU	Brighton	-
+AU	Hornsby	-
+AU	Hobart	霍巴特
+AU	Port Hedland	黑德兰港
+AU	Thursday Island	星期四岛
+AU	Sunshine Coast	阳光海岸
+AU	Wodonga	沃东加
+AU	Warragul	沃勒格尔
+NZ	Palmerston North	北帕默斯顿
+NZ	Nelson	纳尔逊
+NZ	Hastings	黑斯廷斯
+NZ	Gisborne	吉斯本
+NZ	Upper Hutt	上哈特
+NZ	Papatoetoe	-
+NZ	Papakura	-
+NZ	Remuera	-
+NZ	Avondale	-
+NZ	Rolleston	罗尔斯顿
+MP	Saipan	塞班
+JM	Ocho Rios	奥乔里奥斯
+FJ	Ba	巴镇
+AU	Burnie	伯尼
+NR	Baiti	贝蒂
+BM	Hamilton	汉密尔顿
+BZ	Belmopan	贝尔莫潘
+VE	Altagracia de Orituco	阿尔塔格拉西亚
+ES	Penarroya-Pueblonuevo	佩尼亚罗亚
+PL	Kalwaria Zebrzydowska	卡尔瓦里亚
