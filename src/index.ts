@@ -119,7 +119,7 @@ export async function paintedAtlas(map: Maplibre, { lang = "zh", theme = "light"
     const sources: Record<string, SourceSpecification> = {
       land: { type: "geojson", data: land(topo), tolerance: 0.7 },
       islets: { type: "geojson", data: points(ISLETS.map(([x, y]) => [x, y, {}])) },
-      cities: { type: "geojson", data: points([]), attribution: '<a href="https://www.geonames.org">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)' },
+      cities: { type: "geojson", data: points([]), attribution: '<a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)' },
       art: { type: "geojson", data: points([]) },
       ...(relief && { relief: { type: "raster", tiles: tiles(), tileSize: 512, maxzoom: reliefTop } }) };
     for (const [name, source] of Object.entries(sources)) map.addSource(id(name), source);

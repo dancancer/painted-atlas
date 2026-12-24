@@ -395,3 +395,9 @@ test("文件取不到时报错，说得出是哪个文件，地图上什么都�
   await expect(start(map)).rejects.toThrow(/places\.webp 不是图片$/);
   expect([map.order.length, map.images.size, map.sources.size]).toEqual([0, 0, 0]);
 });
+
+test("署名写着来源和许可，链接另开窗口，不把页面顶掉", async () => {
+  browser(); const map = new FakeMap(); await start(map);
+  const { attribution } = map.sources.get("cities") as unknown as { attribution: string };
+  expect(attribution.match(/<a [^>]*>/g)).toEqual(["https://www.geonames.org", "https://creativecommons.org/licenses/by/4.0/"].map(url => `<a href="${url}" target="_blank" rel="noopener">`));
+});

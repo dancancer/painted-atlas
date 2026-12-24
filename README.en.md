@@ -16,6 +16,8 @@ npm install github:dancancer/painted-atlas maplibre-gl
 
 Needs maplibre-gl 6, or 5.x from 5.24.2.
 
+npm 12 refuses packages from GitHub by default and reports `EALLOWGIT`. Add the line `allow-git=root` to the `.npmrc` file of your project.
+
 ## Use
 
 ```js

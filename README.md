@@ -16,6 +16,8 @@ npm install github:dancancer/painted-atlas maplibre-gl
 
 需要 maplibre-gl 6，或 5.24.2 以上的 5.x。
 
+npm 12 默认不装 GitHub 上的包，会报 `EALLOWGIT`。在项目的 `.npmrc` 里写一行 `allow-git=root` 就可以了。
+
 ## 使用
 
 ```js
