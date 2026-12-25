@@ -246,7 +246,9 @@ atlas = await paintedAtlas(map, { lang: "zh" });
 
 ## 地形瓦片
 
-山脉、植被、河流和湖泊由栅格瓦片呈现，瓦片使用本仓库中的脚本生成。缩放级别 0 至 5 的瓦片，浅色主题占用 35 MB，深色主题占用 21 MB。生成方法参见[生成地形瓦片](docs/relief.zh-CN.md)。
+山脉、植被、河流和湖泊由栅格瓦片呈现。缩放级别 0 至 5 的瓦片可直接下载：[`relief-0-5.tar`](https://github.com/dancancer/painted-atlas/releases/download/relief-v1/relief-0-5.tar)（57 MB），其中浅色主题 35 MB，深色主题 21 MB。将压缩包解压到网站的 `/tiles/` 目录，然后[添加到地图](docs/relief.zh-CN.md#添加到地图)。
+
+如需生成其他缩放级别或其他样式的瓦片，参见[生成地形瓦片](docs/relief.zh-CN.md)。
 
 ## 署名
 

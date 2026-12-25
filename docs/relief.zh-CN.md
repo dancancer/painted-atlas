@@ -4,6 +4,8 @@
 
 本文介绍如何生成彩铅风格的地形瓦片，并将其添加到地图。瓦片根据 [ETOPO 2022](https://doi.org/10.25921/fd45-gt74) 高程数据，以及 [Natural Earth](https://www.naturalearthdata.com) 的植被、河流和湖泊数据渲染。
 
+缩放级别 0 至 5 的瓦片可直接下载：[`relief-0-5.tar`](https://github.com/dancancer/painted-atlas/releases/download/relief-v1/relief-0-5.tar)。使用现成的瓦片时，可直接阅读[添加到地图](#添加到地图)。
+
 ## 前提条件
 
 - Git

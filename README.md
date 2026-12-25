@@ -246,7 +246,9 @@ Place names are rendered with system fonts. Do not set `glyphs` in the map style
 
 ## Relief tiles
 
-Mountains, vegetation, rivers, and lakes are rendered from raster tiles, which are generated with the scripts in this repository. The tiles for zoom levels 0 to 5 require 35 MB for the light theme and 21 MB for the dark theme. For instructions, see [Generating relief tiles](docs/relief.md).
+Mountains, vegetation, rivers, and lakes are rendered from raster tiles. The tiles for zoom levels 0 to 5 are available as an archive: [`relief-0-5.tar`](https://github.com/dancancer/painted-atlas/releases/download/relief-v1/relief-0-5.tar) (57 MB). The light theme requires 35 MB and the dark theme 21 MB. Extract the archive to the `/tiles/` directory of the website, and [add the tiles to the map](docs/relief.md#add-the-tiles-to-a-map).
+
+To generate tiles for other zoom levels or in a different style, see [Generating relief tiles](docs/relief.md).
 
 ## Attribution
 

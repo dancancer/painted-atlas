@@ -4,6 +4,8 @@ English | [简体中文](relief.zh-CN.md)
 
 This guide describes how to generate the colored-pencil relief tiles and add them to a map. The tiles are rendered from [ETOPO 2022](https://doi.org/10.25921/fd45-gt74) elevation data and from [Natural Earth](https://www.naturalearthdata.com) vegetation, river, and lake data.
 
+Prebuilt tiles for zoom levels 0 to 5 are available as [`relief-0-5.tar`](https://github.com/dancancer/painted-atlas/releases/download/relief-v1/relief-0-5.tar). To use them, skip to [Add the tiles to a map](#add-the-tiles-to-a-map).
+
 ## Prerequisites
 
 - Git
