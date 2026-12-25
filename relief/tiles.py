@@ -5,7 +5,7 @@
 3 级到 --top 级逐块画，0～2 级由 3 级缩成：山在世界地图上太小，直接画会变形。没有陆地的图块不写文件。
 图块是 512 像素的格子，存成两倍大（1024）的 WebP。已经有的不会重画，按 Ctrl+C 停下后可以接着跑。
 """
-import argparse, importlib, math, signal, sys, time
+import argparse, gc, importlib, math, signal, sys, time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
@@ -34,6 +34,7 @@ def save(out, z, x, y, a):
 def one(name, out, dark, t):
     cv2.setNumThreads(1); a = draw(importlib.import_module(name), *t, dark)
     if a[..., 3].max() > 8: save(out, *t, a)
+    gc.collect()      # View 和画到一半的草稿互相引用，等它自己回收，每画一块会多占一两百 MB
 
 
 def shrink(out):
