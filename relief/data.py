@@ -3,7 +3,7 @@
     npm install                      # 海岸线来自 world-atlas
     uv run --project relief python relief/data.py
 
-下载约 540 MB，处理后共占约 2.3 GB，放在 .cache/relief，也可以用环境变量 RELIEF_DATA 指定。已经下载好的不会重下。
+下载约 520 MB，处理后共占约 2.3 GB，放在 .cache/relief，也可以用环境变量 RELIEF_DATA 指定。已经下载好的不会重下。
 """
 import hashlib, json, math, urllib.request, zipfile
 
@@ -24,9 +24,9 @@ def fetch():
     for name, (url, digest) in FILES.items():
         to = D / name; to.parent.mkdir(parents=True, exist_ok=True)
         if not to.exists():
-            print("下载", url, flush=True); part = to.with_name(to.name + ".part"); urllib.request.urlretrieve(url, part); part.rename(to)
+            print("Downloading", url, flush=True); part = to.with_name(to.name + ".part"); urllib.request.urlretrieve(url, part); part.rename(to)
         with to.open("rb") as f: got = hashlib.file_digest(f, "sha256").hexdigest()
-        if got != digest: raise SystemExit(f"{to} 的校验值不对，删掉后重新下载")
+        if got != digest: raise SystemExit(f"{to} has the wrong checksum. Delete it and run this script again.")
     if not (D / "ne2/NE2_50M_SR/NE2_50M_SR.tif").exists():
         with zipfile.ZipFile(D / "ne2/NE2_50M_SR.zip") as z: z.extractall(D / "ne2")
 

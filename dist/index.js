@@ -69,7 +69,7 @@ function cut(m, img, columns, names, snug = false) {
         return [name, [whole.width / 2, whole.height / 2]];
     }));
 }
-/** 在地图上画手绘底图：陆地、岛礁、城市名和插画。不画任何边界，也不写国家名。 */
+/** Adds the hand-drawn base map to a map. Rejects and leaves the map unchanged if a file can't be downloaded. */
 export async function paintedAtlas(map, { lang = "zh", theme = "light", colors, relief, reliefTop = 8 } = {}) {
     const gone = new AbortController(), { signal } = gone, leave = () => gone.abort();
     map.once("remove", leave);
@@ -111,7 +111,7 @@ export async function paintedAtlas(map, { lang = "zh", theme = "light", colors, 
         const sources = {
             land: { type: "geojson", data: land(topo), tolerance: 0.7 },
             islets: { type: "geojson", data: points(ISLETS.map(([x, y]) => [x, y, {}])) },
-            cities: { type: "geojson", data: points([]), attribution: '<a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)' },
+            cities: { type: "geojson", data: points([]), attribution: '<a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), modified' },
             art: { type: "geojson", data: points([]) },
             ...(relief && { relief: { type: "raster", tiles: tiles(), tileSize: 512, maxzoom: reliefTop } })
         };

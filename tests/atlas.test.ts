@@ -400,4 +400,5 @@ test("署名写着来源和许可，链接另开窗口，不把页面顶掉", as
   browser(); const map = new FakeMap(); await start(map);
   const { attribution } = map.sources.get("cities") as unknown as { attribution: string };
   expect(attribution.match(/<a [^>]*>/g)).toEqual(["https://www.geonames.org", "https://creativecommons.org/licenses/by/4.0/"].map(url => `<a href="${url}" target="_blank" rel="noopener">`));
+  expect(attribution.replace(/<[^>]*>/g, "")).toBe("GeoNames (CC BY 4.0), modified"); // 许可要求写明有改动
 });

@@ -3,9 +3,9 @@
     uv run --project relief python relief/tiles.py 画法 输出目录 [--dark] [--top 级别] [--procs 进程数] [--box 西,南,东,北]
 
 3 级到 --top 级逐块画，0～2 级由 3 级缩成：山在世界地图上太小，直接画会变形。没有陆地的图块不写文件。
-图块是 512 像素的格子，存成两倍大（1024）的 WebP。已经有的不会重画，断了可以接着跑。
+图块是 512 像素的格子，存成两倍大（1024）的 WebP。已经有的不会重画，按 Ctrl+C 停下后可以接着跑。
 """
-import argparse, importlib, math, sys, time
+import argparse, importlib, math, signal, sys, time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
@@ -70,10 +70,14 @@ if __name__ == "__main__":
     q = argparse.ArgumentParser(); q.add_argument("style"); q.add_argument("out", type=Path); q.add_argument("--dark", action="store_true")
     q.add_argument("--top", type=int, default=6); q.add_argument("--procs", type=int, default=4); q.add_argument("--box", default="-180,-90,180,90"); o = q.parse_args()
     todo = [t for t in wanted(o.top, tuple(map(float, o.box.split(",")))) if not (o.out / str(t[0]) / str(t[1]) / f"{t[2]}.webp").exists()]
-    t0, bad = time.time(), 0; print("要画", len(todo), "块", flush=True)
-    with ProcessPoolExecutor(o.procs) as p:
+    t0, bad = time.time(), 0; print(len(todo), "tiles to render", flush=True)
+    # 按 Ctrl+C 时子进程不理会，画完手上的一块就停，不会留下半张图
+    with ProcessPoolExecutor(o.procs, initializer=signal.signal, initargs=(signal.SIGINT, signal.SIG_IGN)) as p:
         jobs = {p.submit(one, o.style, o.out, o.dark, t): t for t in todo}
-        for i, f in enumerate(as_completed(jobs), 1):
-            if f.exception(): bad += 1; print("失败", jobs[f], f.exception(), flush=True)
-            if i % 100 == 0: print(i, "/", len(todo), round(time.time() - t0), "秒", flush=True)
-    shrink(o.out); print("画完，失败", bad, "块，用了", round(time.time() - t0), "秒", flush=True); sys.exit(bool(bad))
+        try:
+            for i, f in enumerate(as_completed(jobs), 1):
+                if f.exception(): bad += 1; print("failed", jobs[f], f.exception(), flush=True)
+                if i % 100 == 0: print(f"{i} of {len(todo)}, {time.time() - t0:.0f} s", flush=True)
+        except KeyboardInterrupt:
+            p.shutdown(cancel_futures=True); sys.exit("Stopped. Run the same command again to continue.")
+    shrink(o.out); print(f"Done in {time.time() - t0:.0f} s, {bad} tiles failed", flush=True); sys.exit(bool(bad))

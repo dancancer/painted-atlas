@@ -6,30 +6,30 @@ import { land } from "./world.js";
 
 export type Lang = "zh" | "en";
 export type Theme = "light" | "dark";
-/** 海面、近岸浅水、岸边的浪、陆地、海岸线、城市圆点、名字，写成 CSS 颜色。 */
+/** Color names, hex, rgb() or hsl(). shallow is the water near the coast, foam the waves along it, town the city dots. */
 export type Colors = { sea: string; shallow: string; foam: string; land: string; coast: string; town: string; name: string };
-/** 页面自己画在地图上的一个圆圈，size 是直径（像素），不写按 40 算。也可以直接给 MapLibre 的 LngLat。 */
+/** A circle that the page draws on the map. size is its diameter in pixels, 40 by default. A MapLibre LngLat works too. */
 export type Point = { lng: number; lat: number; size?: number };
 
 export type Options = {
-  /** 名字写中文还是英文，默认 zh。没有中文名的写原文。 */
+  /** Language of the place names, zh by default. A place that has no Chinese name keeps its original name. */
   lang?: Lang;
-  /** 浅色还是深色，默认 light。 */
+  /** Color theme, light by default. */
   theme?: Theme;
-  /** 换掉一部分颜色，两种主题分开写，没写的用默认。 */
+  /** Colors that replace the defaults, set separately for each theme. */
   colors?: Partial<Record<Theme, Partial<Colors>>>;
-  /** 地形图块的地址，例如 /tiles/{theme}/{z}/{x}/{y}.webp，{theme} 会换成 light 或 dark。不写就没有地形。 */
+  /** URL template of the relief tiles, for example /tiles/{theme}/{z}/{x}/{y}.webp. {theme} becomes light or dark. Without it, the map has no relief. */
   relief?: string;
-  /** 地形图块画到第几级，默认 8。再放大一级开始变淡，放大两级后不画。 */
+  /** Highest zoom level that the relief tiles cover, 8 by default. Relief starts to fade one level above it and disappears two levels above it. */
   reliefTop?: number;
 };
 
 export type Atlas = {
-  /** 告诉地图哪些地方已经画了东西，名字和插画会让开。每次都给全部的点，点变了才要再调。坐标不对的点会略过。 */
+  /** Moves or hides place names and drawings that would overlap these circles. Pass the full list every time it changes. Points with invalid coordinates are ignored. */
   avoid(points: Point[]): void;
   setLang(lang: Lang): void;
   setTheme(theme: Theme): void;
-  /** 从地图上拿掉。地图本身已经移除时不用调。 */
+  /** Removes the atlas and keeps the page's own layers. Not needed after map.remove(). */
   remove(): void;
 };
 
@@ -85,7 +85,7 @@ function cut(m: Maplibre, img: HTMLImageElement, columns: number, names: string[
   }));
 }
 
-/** 在地图上画手绘底图：陆地、岛礁、城市名和插画。不画任何边界，也不写国家名。 */
+/** Adds the hand-drawn base map to a map. Rejects and leaves the map unchanged if a file can't be downloaded. */
 export async function paintedAtlas(map: Maplibre, { lang = "zh", theme = "light", colors, relief, reliefTop = 8 }: Options = {}): Promise<Atlas> {
   const gone = new AbortController(), { signal } = gone, leave = () => gone.abort();
   map.once("remove", leave);
@@ -119,7 +119,7 @@ export async function paintedAtlas(map: Maplibre, { lang = "zh", theme = "light"
     const sources: Record<string, SourceSpecification> = {
       land: { type: "geojson", data: land(topo), tolerance: 0.7 },
       islets: { type: "geojson", data: points(ISLETS.map(([x, y]) => [x, y, {}])) },
-      cities: { type: "geojson", data: points([]), attribution: '<a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)' },
+      cities: { type: "geojson", data: points([]), attribution: '<a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), modified' },
       art: { type: "geojson", data: points([]) },
       ...(relief && { relief: { type: "raster", tiles: tiles(), tileSize: 512, maxzoom: reliefTop } }) };
     for (const [name, source] of Object.entries(sources)) map.addSource(id(name), source);
