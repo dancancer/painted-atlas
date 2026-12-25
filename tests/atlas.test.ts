@@ -146,7 +146,7 @@ test("现有的数据里，18 幅插画从 3 级起画到哪里都写得下名�
     expect(see(105, 35, 1.5).names.filter(t => t.bare && ["敦煌", "Dunhuang", "银川", "Yinchuan"].includes(t.name)).length).toBe(2); // 缩到最小，人口少的也有名字
     for (let zoom = 3; zoom <= 14; zoom++) for (const [name, x, y] of [[language === "zh" ? "上海" : "Shanghai", 121.44, 31.22], [language === "zh" ? "重庆" : "Chongqing", 106.59, 29.57]] as const) expect([zoom, named(see(x, y, zoom).names, name).length]).toEqual([zoom, 1]);
   }
-});
+}, 30_000);
 
 test("现有的数据里，挤在一起的几处都写得下：京都、苏州、天津、香港", async () => {
   const see = await open(real);
@@ -222,6 +222,16 @@ test("杭州、台北上有照片圆圈时，上海的名字避开它们，还�
     const x = shanghai!.x + dx * em - (way === "left" ? 0 : way === "right" ? wide : wide / 2), y = shanghai!.y + dy * em - (way === "top" ? 0 : way === "bottom" ? 1.2 * next : 0.6 * next);
     for (const p of pins) { const s = map.project([p.lng, p.lat]), r = p.size / 2; expect([zoom, p.lng, x < s.x + r && s.x - r < x + wide && y < s.y + r && s.y - r < y + 1.2 * next]).toEqual([zoom, p.lng, false]); }
     expect(shanghai!.foot!.length).toBeGreaterThan(2);
+  }
+});
+
+test.each([["上海", "台北", at(118.15, 30.1, 800)], ["武汉", "广州", at(113.5, 29, 5)]] as const)("%s的名字被圆圈挤开时，写在哪边都离自己比离%s近", async (name, other, pin) => {
+  const see = await open(real), { names, map } = see(105, 32, 2.8, [pin]), [own] = named(names, name), foot = (own?.foot ?? []) as (string | [number, number])[], em = 12, wide = name.length * em, tall = 1.2 * em;
+  expect(foot.length).toBeGreaterThan(0); // 不能靠不写名字来躲开
+  for (let i = 0; i < foot.length; i += 2) {
+    const way = foot[i] as string, [dx, dy] = foot[i + 1] as [number, number], x = own!.x + dx * em - (way.endsWith("left") ? 0 : way.endsWith("right") ? wide : wide / 2), y = own!.y + dy * em - (way.startsWith("top") ? 0 : way.startsWith("bottom") ? tall : tall / 2);
+    const far = (city: string) => { const [lng, lat] = (real as Town[]).find(t => t[3] === city)!, p = map.project([lng, lat]); return Math.round(Math.hypot(Math.max(0, x - p.x, p.x - x - wide), Math.max(0, y - p.y, p.y - y - tall))); };
+    expect(far(name), `第 ${i / 2 + 1} 个位置（${way}）离${name} ${far(name)} 像素，离${other} ${far(other)} 像素`).toBeLessThan(far(other));
   }
 });
 

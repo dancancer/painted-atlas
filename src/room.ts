@@ -114,7 +114,7 @@ export function room(m: Maplibre, { towns, stands, lang, relief, points, span }:
     const all = places.map(({ way: [way, x, y], at, off }) => {
       const left = at.x + x * glyph - (way.endsWith("left") ? -4 : way.endsWith("right") ? long + 4 : long / 2), top = at.y + y * glyph - (way.startsWith("top") ? 0 : way.startsWith("bottom") ? tall : tall / 2);
       const box: Box = [left - 4.5, top - 4.5, left + long + 4.5, top + tall + 4.5], hit = (o: Box) => meet(box, o), tight = ([w, n, e, s]: Box) => hit([w - 16, n - 8, e + 16, s + 8]);
-      const now: Box = [left - at.x + off.x, top - at.y + off.y, left - at.x + off.x + long, top - at.y + off.y + tall], away = Math.min(...mine.map(b => gap(now, b))), lost = away > 12 && others.some(b => gap(now, b) < Math.min(away, 20));
+      const now: Box = [left - at.x + off.x, top - at.y + off.y, left - at.x + off.x + long, top - at.y + off.y + tall], away = Math.min(...mine.map(b => gap(now, b))), lost = away > 12 && others.some(b => gap(now, b) < away);
       // 城市在圆圈外面时，写在离它近的那边
       return { foot: [way, [x + off.x / em, y + off.y / em]], box, lost, bad: hard.some(hit) ? 99 : soft.filter(hit).length + (row.bare ? 0 : soft.filter(tight).length * 0.3) + (outside ? away / 100 : 0) };
     }), tried = all.filter(t => !t.lost).sort((p, q) => p.bad - q.bad);

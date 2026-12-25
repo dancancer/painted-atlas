@@ -7,6 +7,7 @@ export const ART = [[1, 0.3], [4, 0.5], [7, 0.85]], TEXT = [[3, 12], [8, 16]], D
 const grown = (stops, zoom) => { const i = Math.max(0, stops.findLastIndex(([from]) => from <= zoom)), [from, a] = stops[i], [to, b] = stops[i + 1] ?? [from + 1, a]; return a + (b - a) * Math.max(0, zoom - from) / (to - from); };
 const within = (a, b, far) => (a.x - b.x) ** 2 + (a.y - b.y) ** 2 < far * far;
 const meet = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+const gap = (a, b) => Math.hypot(Math.max(0, a[0] - b[2], b[0] - a[2]), Math.max(0, a[1] - b[3], b[1] - a[3]));
 // 名字先放圆点下面，再试左边、右边、上面、左上、右上
 export const AROUND = [["top", 0, 0.5], ["right", -0.6, 0], ["left", 0.6, 0], ["bottom", 0, -0.5], ["bottom-right", -0.4, -0.3], ["bottom-left", 0.4, -0.3]];
 // 插画按下一级的大小占位置，比画出来的大一圈，所以边上让出几个像素，不去挡紧挨着的圆点
@@ -75,7 +76,7 @@ export function room(m, { towns, stands, lang, relief, points, span }) {
         if (pin || foot) {
             const row = { name, people, order: order - towns.length, bare: true, ...(foot && { from: stand.from }) }, far = ((pin?.r ?? 0) + 4) / glyph, side = foot ? (stand.w / 2 * size + 5) / glyph : 0;
             cities.push([x, y, row]);
-            waiting.push({ row, order: order - towns.length, places: [
+            waiting.push({ row, order: order - towns.length, city: at, stand: foot && stand, pin, places: [
                     ...(pin ? round(pin, { x: (pin.x - at.x) / squeeze, y: (pin.y - at.y) / squeeze }, [["top", 0, far + 0.3], ["left", far, 0], ["right", -far, 0], ["bottom", 0, -far - 0.3]]) : []),
                     ...(foot ? round(foot, { x: foot.x - at.x, y: foot.y - at.y }, [["top", 0, 0.6], ["left", side, -0.8], ["right", -side, -0.8], ["bottom", 0, -(stand.h * size + 4) / glyph - 0.3]]) : [])
                 ] });
@@ -91,21 +92,33 @@ export function room(m, { towns, stands, lang, relief, points, span }) {
             held.push(dot);
             dots.set(row, dot);
         }
-        waiting.push({ row, order, places: round(at, { x: 0, y: 0 }, AROUND) });
+        waiting.push({ row, order, city: at, places: round(at, { x: 0, y: 0 }, AROUND) });
     }
     // 从最要紧的排起，尽量不盖住后面的圆点，也不挤得它们写不下名字。排得下的只给一个方向，不然地图会沿用上一级的方向，把别的名字挤掉
-    const solid = [...full.values()];
-    for (const { row, order, places } of waiting.sort((p, q) => p.order - q.order)) {
+    const solid = [...full.values()], marks = waiting.filter(w => !w.row.bare);
+    for (const { row, order, places, city, stand, pin } of waiting.sort((p, q) => p.order - q.order)) {
         const own = dots.get(row), { at } = places[0], long = span(row.name) * glyph, tall = 1.2 * glyph;
         const close = (o) => o[0] < at.x + long + 80 && o[2] > at.x - long - 80 && o[1] < at.y + 130 && o[3] > at.y - 130;
         dots.delete(row);
         // 插画和圆圈的名字尽量写在下面，只给差不太多的城市让位，比如第 4 级时北京让天津
         const hard = solid.filter(close), soft = [...dots].flatMap(([r, o]) => close(o) && (!row.bare || r.people * 5 >= row.people) ? [o] : []);
-        const tried = places.map(({ way: [way, x, y], at, off }) => {
+        // 名字挪到圆圈边上以后，可能到了别的城市跟前，看着像是那座城市的；小得多的不会看错，不管。按现在实际的远近来看，都从这座城市量起
+        const from = (p, more = [0, 0, 0, 0]) => { const x = (p.x - city.x) / squeeze, y = (p.y - city.y) / squeeze; return [x + more[0], y + more[1], x + more[2], y + more[3]]; };
+        const drawn = (s) => { const spot = flat(s.x, s.y), foot = feet.get(s); return from(spot, body(s, { x: foot.x - spot.x, y: foot.y - spot.y }, size)); };
+        const mine = [from(city), ...stand ? [drawn(stand)] : []], others = row.bare ? [...marks.filter(m => m.row.people * 5 >= row.people && Math.abs(m.city.x - city.x) < 200 && Math.abs(m.city.y - city.y) < 200).map(m => from(m.city)), ...[...feet.keys()].filter(s => s !== stand).map(drawn)] : [];
+        const outside = !!pin && !within(pin, city, (pin.r + half) * squeeze);
+        const all = places.map(({ way: [way, x, y], at, off }) => {
             const left = at.x + x * glyph - (way.endsWith("left") ? -4 : way.endsWith("right") ? long + 4 : long / 2), top = at.y + y * glyph - (way.startsWith("top") ? 0 : way.startsWith("bottom") ? tall : tall / 2);
             const box = [left - 4.5, top - 4.5, left + long + 4.5, top + tall + 4.5], hit = (o) => meet(box, o), tight = ([w, n, e, s]) => hit([w - 16, n - 8, e + 16, s + 8]);
-            return { foot: [way, [x + off.x / em, y + off.y / em]], box, bad: hard.some(hit) ? 99 : soft.filter(hit).length + (row.bare ? 0 : soft.filter(tight).length * 0.3) };
-        }).sort((p, q) => p.bad - q.bad), fits = tried[0].bad < 99 && (row.bare || own && !hard.some(o => meet(own, o)));
+            const now = [left - at.x + off.x, top - at.y + off.y, left - at.x + off.x + long, top - at.y + off.y + tall], away = Math.min(...mine.map(b => gap(now, b))), lost = away > 12 && others.some(b => gap(now, b) < away);
+            // 城市在圆圈外面时，写在离它近的那边
+            return { foot: [way, [x + off.x / em, y + off.y / em]], box, lost, bad: hard.some(hit) ? 99 : soft.filter(hit).length + (row.bare ? 0 : soft.filter(tight).length * 0.3) + (outside ? away / 100 : 0) };
+        }), tried = all.filter(t => !t.lost).sort((p, q) => p.bad - q.bad);
+        if (!tried.length) {
+            cities.splice(cities.findIndex(c => c[2] === row), 1);
+            continue;
+        } // 写在哪边都会看错，先不写，放大些再出现
+        const fits = tried[0].bad < 99 && (row.bare || own && !hard.some(o => meet(own, o)));
         if (fits)
             solid.push(tried[0].box, ...own ? [own] : []);
         else if (!row.bare)
