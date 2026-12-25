@@ -225,14 +225,20 @@ test("杭州、台北上有照片圆圈时，上海的名字避开它们，还�
   }
 });
 
-test.each([["上海", "台北", at(118.15, 30.1, 800)], ["武汉", "广州", at(113.5, 29, 5)]] as const)("%s的名字被圆圈挤开时，写在哪边都离自己比离%s近", async (name, other, pin) => {
-  const see = await open(real), { names, map } = see(105, 32, 2.8, [pin]), [own] = named(names, name), foot = (own?.foot ?? []) as (string | [number, number])[], em = 12, wide = name.length * em, tall = 1.2 * em;
+test.each([["上海", "台北", 2.8, at(118.15, 30.1, 800)], ["武汉", "广州", 2.8, at(113.5, 29, 5)], ["上海", "天津", 2.4, at(118.15, 30.1, 5)]] as const)("%s的名字被圆圈挤开时，写在哪边都离自己比离%s近", async (name, other, zoom, pin) => {
+  const see = await open(real), { names, map } = see(105, 32, zoom, [pin]), [own] = named(names, name), foot = (own?.foot ?? []) as (string | [number, number])[], em = 12, wide = name.length * em, tall = 1.2 * em;
   expect(foot.length).toBeGreaterThan(0); // 不能靠不写名字来躲开
   for (let i = 0; i < foot.length; i += 2) {
     const way = foot[i] as string, [dx, dy] = foot[i + 1] as [number, number], x = own!.x + dx * em - (way.endsWith("left") ? 0 : way.endsWith("right") ? wide : wide / 2), y = own!.y + dy * em - (way.startsWith("top") ? 0 : way.startsWith("bottom") ? tall : tall / 2);
     const far = (city: string) => { const [lng, lat] = (real as Town[]).find(t => t[3] === city)!, p = map.project([lng, lat]); return Math.round(Math.hypot(Math.max(0, x - p.x, p.x - x - wide), Math.max(0, y - p.y, p.y - y - tall))); };
     expect(far(name), `第 ${i / 2 + 1} 个位置（${way}）离${name} ${far(name)} 像素，离${other} ${far(other)} 像素`).toBeLessThan(far(other));
   }
+});
+
+test("圆圈只管它旁边的名字：西安脚下是重庆的火锅，上面是银川的长城，照样可以写到左边", async () => {
+  const see = await open(real), ways = (pins: Point[]) => named(see(105, 32, 2.4, pins).names, "西安")[0]!.foot;
+  expect(ways([])).toContain("right");
+  expect(ways([at(118.15, 30.1, 5)])).toEqual(ways([]));
 });
 
 test("插画的城市上有照片圆圈时，插画让到左上边", async () => {

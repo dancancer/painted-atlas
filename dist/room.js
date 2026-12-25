@@ -44,7 +44,7 @@ export function room(m, { towns, stands, lang, relief, points, span }) {
     const pins = points.map(({ lng, lat, size = 40 }) => ({ lng, lat, size }));
     const spots = pins.map(p => ({ ...flat(p.lng, p.lat), r: p.size / 2 })), touched = (at, far) => spots.some(s => within(s, at, (s.r + far) * squeeze));
     // 圆圈和插画先占位置。地图判断相碰时用的是下一级的大小，这里也一样
-    const next = Math.floor(zoom) + 1, em = grown(TEXT, zoom), size = grown(ART, next), glyph = grown(TEXT, next), half = 6 * grown(DOT, next), full = new Map(spots.map(s => [s, [s.x - s.r, s.y - s.r, s.x + s.r, s.y + s.r]]));
+    const next = Math.floor(zoom) + 1, em = grown(TEXT, zoom), size = grown(ART, next), seen = grown(ART, zoom), glyph = grown(TEXT, next), half = 6 * grown(DOT, next), full = new Map(spots.map(s => [s, [s.x - s.r, s.y - s.r, s.x + s.r, s.y + s.r]]));
     const feet = new Map(); // 画出来的插画，脚站在哪里
     const art = [...pins.map(({ lng, lat, size }) => [lng, lat, { icon: "pin", kind: "pin", size: size / 48 }]),
         ...stands.map((s) => {
@@ -102,10 +102,10 @@ export function room(m, { towns, stands, lang, relief, points, span }) {
         dots.delete(row);
         // 插画和圆圈的名字尽量写在下面，只给差不太多的城市让位，比如第 4 级时北京让天津
         const hard = solid.filter(close), soft = [...dots].flatMap(([r, o]) => close(o) && (!row.bare || r.people * 5 >= row.people) ? [o] : []);
-        // 名字挪到圆圈边上以后，可能到了别的城市跟前，看着像是那座城市的；小得多的不会看错，不管。按现在实际的远近来看，都从这座城市量起
+        // 名字挪到圆圈边上以后，可能到了别的城市跟前，看着像是那座城市的；小得多的不会看错，不管。按现在画出来的大小和远近来看，不按下一级的，都从这座城市量起
         const from = (p, more = [0, 0, 0, 0]) => { const x = (p.x - city.x) / squeeze, y = (p.y - city.y) / squeeze; return [x + more[0], y + more[1], x + more[2], y + more[3]]; };
-        const drawn = (s) => { const spot = flat(s.x, s.y), foot = feet.get(s); return from(spot, body(s, { x: foot.x - spot.x, y: foot.y - spot.y }, size)); };
-        const mine = [from(city), ...stand ? [drawn(stand)] : []], others = row.bare ? [...marks.filter(m => m.row.people * 5 >= row.people && Math.abs(m.city.x - city.x) < 200 && Math.abs(m.city.y - city.y) < 200).map(m => from(m.city)), ...[...feet.keys()].filter(s => s !== stand).map(drawn)] : [];
+        const drawn = (s) => { const spot = flat(s.x, s.y), foot = feet.get(s), x = (foot.x - spot.x) / size * seen, y = (foot.y - spot.y) / size * seen, half = s.w / 2 * seen; return from(spot, [x - half, y - s.h * seen, x + half, y]); };
+        const mine = [from(city), ...stand ? [drawn(stand)] : []], others = pin ? [...marks.filter(m => m.row.people * 5 >= row.people && Math.abs(m.city.x - city.x) < 200 && Math.abs(m.city.y - city.y) < 200).map(m => from(m.city)), ...[...feet.keys()].filter(s => s !== stand).map(drawn)] : [];
         const outside = !!pin && !within(pin, city, (pin.r + half) * squeeze);
         const all = places.map(({ way: [way, x, y], at, off }) => {
             const left = at.x + x * glyph - (way.endsWith("left") ? -4 : way.endsWith("right") ? long + 4 : long / 2), top = at.y + y * glyph - (way.startsWith("top") ? 0 : way.startsWith("bottom") ? tall : tall / 2);
