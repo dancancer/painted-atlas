@@ -7,8 +7,8 @@
 | 城市和县镇名（`assets/cities.json`、`tools/geonames.tsv.gz`、`tools/places.tsv` 里的位置），挑选了一部分，改过名字、合并过来源 | [GeoNames](https://www.geonames.org) `cities500`，2026 年 6 月 16 日版 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，使用时必须注明来源 |
 | 大城市的名字和人口、有争议地方的范围（`assets/cities.json`、`tools/places.json.gz`），经简化并调整归属 | [Natural Earth](https://www.naturalearthdata.com) v5.1.2 | 公有领域 |
 | 海岸线（`assets/land-10m.json`） | [topojson/world-atlas](https://github.com/topojson/world-atlas) 2.0.2，数据来自 Natural Earth | ISC，全文见下；数据为公有领域 |
-| 高程，画地形图块用 | [ETOPO 2022](https://doi.org/10.25921/fd45-gt74)，1 角分，NOAA National Centers for Environmental Information | CC0 1.0，不能用于导航 |
-| 植被颜色、河流、湖泊，画地形图块用 | [Natural Earth](https://www.naturalearthdata.com) v5.1.2 | 公有领域 |
+| 高程，用来渲染地形瓦片 | [ETOPO 2022](https://doi.org/10.25921/fd45-gt74)，1 角分，NOAA National Centers for Environmental Information | CC0 1.0，不能用于导航 |
+| 植被颜色、河流、湖泊，用来渲染地形瓦片 | [Natural Earth](https://www.naturalearthdata.com) v5.1.2 | 公有领域 |
 
 NOAA 建议这样引用高程数据：NOAA National Centers for Environmental Information. 2022: ETOPO 2022 15 Arc-Second Global Relief Model. https://doi.org/10.25921/fd45-gt74
 

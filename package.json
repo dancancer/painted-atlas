@@ -1,14 +1,22 @@
 {
   "name": "painted-atlas",
   "version": "0.1.0",
-  "description": "A hand-drawn world map for MapLibre, with place names in Chinese and English",
+  "description": "Hand-drawn world basemap for MapLibre GL JS, with place names in English and Chinese",
   "license": "MIT",
-  "repository": "github:dancancer/painted-atlas",
+  "homepage": "https://github.com/dancancer/painted-atlas#readme",
+  "bugs": "https://github.com/dancancer/painted-atlas/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dancancer/painted-atlas.git"
+  },
   "keywords": [
     "maplibre",
+    "maplibre-gl",
     "map",
     "basemap",
-    "hand-drawn"
+    "world-map",
+    "hand-drawn",
+    "illustrated"
   ],
   "type": "module",
   "types": "./dist/index.d.ts",
@@ -22,7 +30,7 @@
   "files": [
     "dist",
     "assets",
-    "README.en.md",
+    "README.zh-CN.md",
     "THIRD_PARTY.md"
   ],
   "sideEffects": false,
@@ -30,7 +38,8 @@
     "demo": "vite demo -c vite.config.ts",
     "dist": "tsc -p src",
     "check": "tsc",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prepublishOnly": "npm run check && npm test"
   },
   "peerDependencies": {
     "maplibre-gl": "^5.24.2 || ^6.0.0"
